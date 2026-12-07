@@ -1,54 +1,38 @@
 "use client"
 
-import * as React from "react"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
-import { Button } from "@/components/ui/button"
-import { motion, AnimatePresence } from "framer-motion"
+import { useI18n } from "@/lib/i18n"
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
-    return null
-  }
+  const { resolvedTheme, setTheme } = useTheme()
+  const { t } = useI18n()
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-      className="relative w-9 h-9 rounded-full hover:bg-accent"
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:text-ink"
+      aria-label={t.theme}
+      title={t.theme}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {theme === "light" ? (
-          <motion.div
-            key="sun"
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            exit={{ scale: 0, rotate: 180 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Sun className="h-5 w-5 text-yellow-500" />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="moon"
-            initial={{ scale: 0, rotate: 180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            exit={{ scale: 0, rotate: -180 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Moon className="h-5 w-5 text-blue-400" />
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+      <Sun className="hidden h-[18px] w-[18px] dark:block" aria-hidden="true" />
+      <Moon className="h-[18px] w-[18px] dark:hidden" aria-hidden="true" />
+    </button>
+  )
+}
+
+export function LangToggle() {
+  const { t, toggleLocale } = useI18n()
+  return (
+    <button
+      type="button"
+      onClick={toggleLocale}
+      className="grid h-10 min-w-10 place-items-center rounded-full px-2 font-mono text-xs text-muted transition-colors hover:text-ink"
+      aria-label={t.lang}
+      title={t.lang}
+    >
+      {t.langShort}
+    </button>
   )
 }

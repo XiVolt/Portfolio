@@ -1,166 +1,94 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, Poppins } from "next/font/google"
-import { ThemeProvider } from "@/components/theme-provider"
-import { LanguageProvider } from "@/components/language-context"
+import { headers } from "next/headers"
+import { IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Serif } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import { Providers } from "@/components/providers"
+import { profile } from "@/lib/content"
 import "./globals.css"
 
-const inter = Inter({ 
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
   display: "swap",
 })
 
-const poppins = Poppins({ 
-  weight: ["400", "600", "700", "800"],
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-poppins",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 })
 
-const siteUrl = "https://tristan-bras.dev"
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+})
+
+const description =
+  "Étudiant en BUT Informatique et technicien réseau en alternance chez Orange, développeur indépendant (Voltura Code). Recherche une alternance en cybersécurité, Master ou cycle ingénieur, à partir de septembre 2027 dans la métropole lilloise."
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1013" },
   ],
-  width: "device-width",
-  initialScale: 1,
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(profile.site),
   title: {
-    default: "Tristan Bras - Développeur Web & Cybersécurité | VolturaCode",
-    template: "%s | Tristan Bras Portfolio",
+    default: "Tristan Bras · Alternance cybersécurité 2027",
+    template: "%s · Tristan Bras",
   },
-  description:
-    "Portfolio de Tristan Bras, étudiant en BUT Informatique spécialisé en cybersécurité et fondateur de VolturaCode. Développement web moderne (React, Next.js), applications Java, administration système Linux. Recherche alternance 18 mois en cybersécurité.",
-  keywords: [
-    "Tristan Bras",
-    "VolturaCode",
-    "BUT Informatique",
-    "alternance cybersécurité",
-    "développeur full-stack",
-    "React",
-    "Next.js",
-    "Java",
-    "TypeScript",
-    "administration système",
-    "Linux",
-    "portfolio développeur",
-    "Hénin-Beaumont",
-  ],
-  authors: [{ name: "Tristan Bras", url: siteUrl }],
-  creator: "Tristan Bras",
-  publisher: "VolturaCode",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  description,
+  authors: [{ name: profile.name, url: profile.site }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "fr_FR",
-    url: siteUrl,
-    siteName: "Tristan Bras Portfolio",
-    title: "Tristan Bras - Développeur Web & Cybersécurité",
-    description: "Portfolio professionnel - Développement web moderne, cybersécurité & VolturaCode. Recherche alternance 18 mois.",
-    images: [
-      {
-        url: "/portfolio.png",
-        width: 1200,
-        height: 630,
-        alt: "Tristan Bras - Portfolio Développeur",
-      },
-    ],
+    url: profile.site,
+    siteName: profile.name,
+    title: "Tristan Bras · Construire, relier, sécuriser.",
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tristan Bras - Développeur Web & Cybersécurité",
-    description: "Portfolio professionnel - Développement web moderne & VolturaCode",
-    images: ["/portfolio.png"],
+    title: "Tristan Bras · Construire, relier, sécuriser.",
+    description,
   },
-  alternates: {
-    canonical: siteUrl,
-  },
-  category: "technology",
 }
 
-// Données structurées JSON-LD
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Tristan Bras",
-  url: siteUrl,
-  image: `${siteUrl}/portfolio.png`,
-  jobTitle: "Étudiant en BUT Informatique - Développeur Web",
-  description: "Étudiant en BUT Informatique et fondateur de VolturaCode, spécialisé en développement web et cybersécurité.",
-  email: "tristanbras34@gmail.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Hénin-Beaumont",
-    postalCode: "62110",
-    addressCountry: "FR",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/tristan-bras-3434a82a6/",
-    "https://github.com/XiVolt",
-  ],
-  worksFor: {
-    "@type": "Organization",
-    name: "VolturaCode",
-    url: "https://volturacode.com",
-  },
-  knowsAbout: [
-    "Développement Web",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Java",
-    "Cybersécurité",
-    "Administration Système Linux",
-    "Base de données SQL",
-  ],
+  name: profile.name,
+  url: profile.site,
+  image: `${profile.site}${profile.photo}`,
+  jobTitle: "Technicien service client (alternance), Orange",
+  alumniOf: { "@type": "CollegeOrUniversity", name: "IUT de Lens" },
+  address: { "@type": "PostalAddress", addressLocality: "Hénin-Beaumont", addressCountry: "FR" },
+  sameAs: [profile.linkedin, profile.github, profile.voltura],
+  knowsAbout: ["Réseaux IPv4/IPv6", "Linux", "Docker", "TypeScript", "React", "Next.js", "NestJS", "PostgreSQL", "Cybersécurité"],
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const nonce = headers().get("x-nonce") ?? undefined
+
   return (
-    <html lang="fr" suppressHydrationWarning>
-      <head>
+    <html lang="fr" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+      <body>
         <script
           type="application/ld+json"
+          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <link rel="manifest" href="/manifest.json" />
-      </head>
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-cyan-600 focus:text-white focus:rounded-lg"
-        >
-          Aller au contenu principal
-        </a>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <LanguageProvider>
-            {children}
-          </LanguageProvider>
-        </ThemeProvider>
+        <Providers nonce={nonce}>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   )

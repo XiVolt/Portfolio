@@ -1,0 +1,5 @@
+# Signaler une vulnérabilité sur ce site / Report a vulnerability on this site
+Contact: mailto:tristanbras34@gmail.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://portfolio-tristan-bras.vercel.app/.well-known/security.txt
